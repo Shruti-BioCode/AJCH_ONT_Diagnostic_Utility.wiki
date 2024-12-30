@@ -50,6 +50,10 @@ awk 'FNR==NR{ids[$2"\t"$3]=$0; next;} {OFS="\t"; end=$8; bins=$8; score=$8; log2
 Step 3: "Funnel Down": Filtering CNVs/SVs 
 
 ```Rscript
+
+# source the rscript utility.R in the repository to get the annotations and the functions to be used for analysis
+source("Rscripts/utility.R")
+
 # read the annotated files, pattern is same as in fread
 cnvs_svs_data = read_SV_CNV_files(datadir = path/to/input/directory, pattern = file_pattern)
 
